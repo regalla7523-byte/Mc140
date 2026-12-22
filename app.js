@@ -14,6 +14,8 @@ export function handleLogin() {
   username = document.getElementById('username').value.trim();
   if (!username) return;
 
+
+
   if (username === ADMIN_USERNAME) {
     console.log('అడ్మిన్ లాగిన్ అయింది');
   }
@@ -22,8 +24,11 @@ export function handleLogin() {
   document.getElementById('chat').style.display = 'block';
 }
 
+window.handleLogin = handleLogin;
+
 export async function sendMessage(roomId, content) {
   if (!supabase.auth.getUser()) {
+    
     throw new Error('Not authenticated');
   }
 

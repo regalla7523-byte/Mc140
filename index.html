@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MC one four zero</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand">MC <span>one four zero</span></div><p>Private chat space</p></header>
+    <section id="auth" class="panel">
+      <div class="tabs"><button id="loginTab" class="active">Login</button><button id="registerTab">Register</button></div>
+      <label>Username<input id="username" autocomplete="username" placeholder="మీ username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label>
+      <button id="authButton" class="primary">Login</button>
+      <p id="authMessage" class="message"></p>
+      <small>కొత్త అకౌంట్‌కు Admin అనుమతి వచ్చిన తర్వాతే ప్రవేశం ఉంటుంది.</small>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="topbar panel">
+        <div><strong id="welcome"></strong><div id="roleLabel" class="muted"></div></div>
+        <button id="logout">Logout</button>
+      </div>
+
+      <section id="adminPanel" class="panel hidden">
+        <h2>Admin Panel</h2>
+        <h3>Registration requests</h3><div id="requests"></div>
+        <h3>Approved users</h3><div id="users"></div>
+      </section>
+
+      <section id="chatPanel" class="panel">
+        <h2>నీ Inbox</h2>
+        <div id="chatUser" class="muted"></div>
+        <div id="messages" class="messages"></div>
+        <form id="sendForm" class="sendrow"><input id="messageInput" placeholder="మెసేజ్ టైప్ చేయి..." maxlength="2000"><button class="primary">Send</button></form>
+        <div class="callrow"><button id="voiceBtn">Voice call request</button><button id="videoBtn">Video call request</button></div>
+        <div id="callStatus" class="message"></div>
+        <div id="incomingCall" class="hidden callbox"><b id="callText"></b><div><button id="acceptCall" class="primary">Accept</button><button id="declineCall">Decline</button></div></div>
+        <video id="remoteVideo" autoplay playsinline></video>
+        <video id="localVideo" autoplay muted playsinline></video>
+        <button id="hangup" class="hidden">End call</button>
+      </section>
+    </section>
+    <footer>MC one four zero · Private by design</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
